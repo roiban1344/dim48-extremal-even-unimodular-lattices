@@ -1,6 +1,6 @@
 """Pure Python verifier for the lattice certificates. No search tables, no external modules.
 Usage: python3 verify.py lattices/*.json
-Only the entries G, T, H, Gram, s, r are used.
+Also check the glue coordinates and compute the invariant of the marked pair (L,D).
 """
 import json
 import sys
@@ -107,6 +107,63 @@ def sums(lists):
         s={add(v,w) for v in s for w in t}
     return s
 
+def mod3(a):
+    return [[x%3 for x in row] for row in a]
+
+def rank3(a):
+    # Eliminate over F_3. Both nonzero scalars are their own inverses.
+    pivots={}
+    for row in mod3(a):
+        for i in range(len(row)):
+            c=row[i]
+            if not c:
+                continue
+            if i not in pivots:
+                pivots[i]=[(c*x)%3 for x in row]
+                break
+            row=[(x-c*y)%3 for x,y in zip(row,pivots[i],strict=True)]
+    return len(pivots)
+
+def glue(obj,first_type):
+    """Check the note's glue equations on the rows of H and compute rho for type (16,16,8,8)."""
+    g,t,h,S,xi=[obj[k] for k in ('G','T','H','S','Xi')]
+    B=[obj['B'+str(j)] for j in range(3)]
+    for a in [S,xi,*B]:
+        assert len(a)==8 and all(len(v)==8 and all(type(x)==int for x in v) for v in a)
+    J=[[0,0,1,0],[0,0,0,1],[-1,0,0,0],[0,-1,0,0]]
+    K=block([J,J])
+    forms=[K,K,block([J,scale(-1,J)]) if first_type else K]
+    # In the S basis the pairing is [[0,-J],[J,0]], its own inverse.
+    pairing=[[0]*4+v for v in scale(-1,J)]+[v+[0]*4 for v in J]
+    invS=mod3(times(times(g,tr(S)),pairing))
+    assert mod3(times(S,invS))==eye(8)
+    # T sends (z,d) to (z,d-z).
+    assert mod3(times(S,t))==mod3(plus(S[:4],scale(-1,S[4:]))+S[4:])
+    assert not any(map(any,mod3(plus(xi,tr(xi)))))
+    coords=mod3(times(h,block([invS]*6)))
+    total=[[0]*8 for _ in h]
+    involutions=[]
+    signs=block([eye(4),scale(-1,eye(4))])
+    for j,(b,k) in enumerate(zip(B,forms,strict=True)):
+        assert mod3(times(times(b,k),tr(b)))==mod3(K)
+        pair=[v[16*j:16*j+16] for v in coords]
+        z=[v[:4]+v[8:12] for v in pair]
+        d=[v[4:8]+v[12:] for v in pair]
+        if j==0:
+            x=mod3(times(z,b))
+            assert rank3(x)==8
+        assert mod3(times(z,b))==x
+        total=plus(total,times(times(d,b),k))
+        # z_j = x B_j^{-1}. Transport the two component signs back to x.
+        # b k b^t = K and K^{-1} = -K.
+        inverse=scale(-1,times(times(k,tr(b)),K))
+        involutions.append(mod3(times(times(inverse,signs),b)))
+    assert mod3(total)==mod3(times(x,xi))
+    if not first_type:
+        return None
+    _,u,v=involutions
+    return rank3(plus(times(u,v),times(v,u)))
+
 # Exponents of T by which s and r act on the six E8 components.
 ACTIONS=[((1,1,2,2,0,0),(1,2,0,0,2,2)),  # 181-0, 212-0, 235-0, 426-2
          ((1,1,1,1,1,1),(0,0,1,1,2,2))]  # L*
@@ -126,8 +183,11 @@ def verify(path):
     H=times(h,G)
     assert times(H,tr(h))==scale(3,L)
     power=[eye(8),t,times(t,t)]
-    assert any(times(s,h)==times(h,block([power[i] for i in a])) and
-               times(r,h)==times(h,block([power[i] for i in b])) for a,b in ACTIONS)
+    matches=[(a,b) for a,b in ACTIONS
+             if times(s,h)==times(h,block([power[i] for i in a]))
+             and times(r,h)==times(h,block([power[i] for i in b]))]
+    assert len(matches)==1
+    rho=glue(obj,matches[0]==ACTIONS[0])
     # The text file must hold the same Gram matrix.
     text=Path(path).resolve().parent.parent/'gram'/(Path(path).stem+'.txt')
     assert [list(map(int,v.split())) for v in text.read_text().splitlines()]==L
@@ -183,7 +243,7 @@ def verify(path):
             trials+=2187 if k!=-1 else 729
     assert count=={5:480,6:6080} and trials==9681120
     print(Path(path).name,'det=1 even positive min=6 C3^2 support',dict(sorted(count.items())),
-          'short tuples',trials,'collisions=0')
+          'short tuples',trials,'collisions=0','rho='+str(rho) if rho is not None else 'Lstar type')
 
 if __name__=='__main__':
     for path in sys.argv[1:] or sorted((Path(__file__).resolve().parent/'lattices').glob('*.json')):

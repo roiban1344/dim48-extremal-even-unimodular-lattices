@@ -1,113 +1,128 @@
-\documentclass[11pt]{amsart}
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=27mm]{geometry}
 \usepackage{amssymb,amsmath}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,pdfauthor={roiban1344},pdftitle={Four new extremal even unimodular lattices in dimension 48}]{hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
 \newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-\newcommand{\F}{\mathbb{F}}
-\newcommand{\Z}{\mathbb{Z}}
-
-\title{Four new extremal even unimodular lattices of dimension 48}
-\author{AUTHOR NAME}  % to be filled in by the submitter
+\title{Four new extremal even unimodular lattices in dimension 48}
+\author{\lowercase{roiban1344}}
 \date{December 2026}
 
 \begin{document}
 \begin{abstract}
 We construct four pairwise non-isometric extremal even unimodular lattices
-of dimension~$48$, that is, lattices of minimum~$6$.
-None of them is isometric to $P_{48p}$, $P_{48q}$, $P_{48n}$ or $P_{48m}$.
-Each is obtained by gluing $\sqrt3E_8^6$ over $\F_3$ with respect to an
-action of $C_3\times C_3$. For one choice of fixed-lattice ranks, an
-exhaustive search shows that these four lattices are all the extremal lattices
-of that type.
-Gram matrices and a verification script are available at
-\url{https://github.com/roiban1344/dim48-extremal-even-unimodular-lattices}.
+in dimension 48. They are distinct from the four classical examples and
+from L01-048, recently announced by Kubischta and Teixeira. This brings
+the number of known isometry classes to at least nine. We also give an
+independent construction of L01-048 and an explicit isometry to it.
 \end{abstract}
 \maketitle
 
 \section{Result}
+We use the squared length as the norm. In dimension 48 the minimum of a
+positive definite even unimodular lattice is at most 6. Equality defines
+extremality. The four classical examples are $P_{48p},P_{48q},P_{48n},P_{48m}$
+\cite{N,Nm}. Kubischta and Teixeira announced a fifth on 23 December 2026 \cite{KT}.
 
-An even unimodular lattice $L$ of dimension $48$ has minimum at most~$6$, and $L$
-is called extremal if equality holds. Before December~2026, four extremal lattices were known:
-$P_{48p}$ and $P_{48q}$ (Conway--Sloane), $P_{48n}$ (Nebe) and
-$P_{48m}$ (Nebe~\cite{Nebe48m}).
-A fifth was announced by Kubischta and Teixeira on 23~December~2026~\cite{KT}.
-
-\begin{theorem}\label{thm:main}
-There are four pairwise non-isometric extremal even unimodular lattices of dimension $48$,
-labelled $181\text{-}0$, $212\text{-}0$, $235\text{-}0$ and $426\text{-}2$,
-none of which is isometric to $P_{48p}$, $P_{48q}$, $P_{48n}$, $P_{48m}$ or the lattice of~\cite{KT}.
+\begin{theorem}
+Up to isometry, exactly four extremal even unimodular lattices of dimension
+48 admit a group $D\cong C_3\times C_3$ of isometries such that the four
+subgroups of order 3 in $D$ have fixed lattices of ranks $16,16,8,8$.
+They are labelled \texttt{181-0}, \texttt{212-0}, \texttt{235-0} and
+\texttt{426-2}. None is isometric to any of the five examples above.
 \end{theorem}
 
-Gram matrices are given in the accompanying repository.
+\section{Construction and enumeration}
+Put $W=E_8$. Each nontrivial irreducible rational representation of $D$
+has kernel of order 3. Thus the sum of the four fixed ranks is
+$48+3\rk L^D$, so $L^D=0$. The four fixed lattices are mutually orthogonal.
+By \cite[Prop.~4.8]{N} they are two copies each of $\sqrt{3}W^2$ and
+$\sqrt{3}W$. The other rank-16 possibility $\sqrt{3}D_{16}^+$
+is excluded since every order-three isometry of its root system is a signed permutation and fixes a nonzero vector,
+whereas the residual order-three action has no nonzero fixed vector.
 
-\section{Construction}
-
-Let $W=E_8$ and let $T\in\operatorname{Aut}(W)$ be fixed-point free of order~$3$.
-Suppose that $D=\langle s,r\rangle\cong C_3\times C_3$ acts on an extremal lattice $L$.
-Suppose also that the fixed lattices of the four subgroups of order~$3$ of $D$ have ranks
-$16,16,8,8$. Then $D$ has no nonzero common fixed vector.
-The fixed lattices are $\sqrt3W^2,\sqrt3W^2,\sqrt3W,\sqrt3W$, and
-$\sqrt3 L$ contains their orthogonal sum $\sqrt3W^6$.
-In suitable coordinates, $s$ and $r$ act on the six components by
+Their sum $\sqrt{3}W^6$ lies in $L$. By duality,
+$3W^6\subset\sqrt{3}L\subset W^6$. Thus $C=\sqrt{3}L/3W^6$ is a
+24-dimensional self-orthogonal subspace of $(W/3W)^6$. For a fixed-point-free
+$T\in\Aut(W)$ of order 3 we may choose generators
 \[
  s=(T,T,T^2,T^2,1,1),\qquad r=(T,T^2,1,1,T^2,T^2).
 \]
-The lattice $\sqrt3L$ corresponds to a self-orthogonal subspace of dimension~$24$ in
-$(W/3W)^6$, and this subspace is preserved by $D$.
-Write $W/3W$ with coordinates $(z,d)$ adapted to $T$. Then the gluing is determined by
-three symplectic changes of basis $B_0=I,B_1,B_2$ and an alternating
-$8\times8$ matrix $\Xi$ over $\F_3$:
+Write each element of $W/3W$ as $(z,d)S$ with $z,d\in\F_3^4$ and $T$ acting by
+$(z,d)\mapsto(z,d-z)$. Group consecutive components in pairs indexed by
+$j=0,1,2$, writing $z_j,d_j$ for the resulting rows of length 8. Put
 \[
- z_j=xB_j^{-1},\qquad \sum_{j=0}^{2}d_jB_jK_j=x\,\Xi,\qquad x\in\F_3^8,
+ J=\begin{pmatrix}0&I_2\\-I_2&0\end{pmatrix},\quad
+ K_0=K_1=\diag(J,J),\quad K_2=\diag(J,-J).
 \]
-with $K_0=K_1=\operatorname{diag}(J,J)$ and $K_2=\operatorname{diag}(J,-J)$.
+In these coordinates half the norm modulo 3 is $dJz^{\mathsf T}$ on each component. The glue $C$ has the form
+\[
+ z_j=xB_j^{-1},\qquad \sum_{j=0}^2 d_j B_j K_j=x\Xi,\qquad x\in\F_3^8,
+\]
+where $B_jK_jB_j^{\mathsf T}=K_0$ and $\Xi$ is alternating.
+The certificates use $x=z_0B_0$ with $B_0\ne I_8$.
 
-We enumerated all $931$ classes of the data $(B_1,B_2)$.
-For each class, we ran through all $\Xi$ and kept the gluings without vectors of norm $2$ or $4$.
-Exactly $37$ gluings survive. Up to isometry they give four lattices.
+\newpage
+A necessary condition for extremality is that the six kernels of the
+component maps $x\mapsto z$ intersect pairwise trivially.
+Up to symplectic basis changes, component permutations and reversals of
+rotation compatible with $D$, we obtained 931 representatives for the
+projection of $C$ onto the $z$-coordinates. For each we searched the alternating forms modulo translations
+induced by component rotations, excluding choices that force short vectors.
+The 37 surviving parameter sets give six isometry classes of pairs $(L,D)$
+and four classes of lattices after forgetting $D$.
 
-\begin{proposition}
-Let $L$ be an extremal even unimodular lattice of dimension $48$.
-Suppose $C_3\times C_3$ acts faithfully on $L$ by isometries, and its subgroups of order $3$
-have fixed lattices of ranks $16,16,8,8$.
-Then $L$ is isometric to one of the four lattices of Theorem~\ref{thm:main}.
-\end{proposition}
+\section{Distinguishing the lattices}
+Let $P$ be a Sylow 3-subgroup of $\Aut(L)$ containing $D$, and $N(P)$
+its normalizer. We obtained the following values by enumerating isometries
+preserving $D$ and determining the normalizers of the resulting 3-groups. In each case $P$ is elementary abelian.
+\[
+\begin{array}{c|rrrr}
+ &\texttt{181-0}&\texttt{212-0}&\texttt{235-0}&\texttt{426-2}\\ \hline
+ |P|&27&9&9&27\\
+ |N(P)|&216&144&144&432\\
+ \rho(L,D)&6&2&4&4
+\end{array}
+\]
+For the two middle columns, $D=P$. By Sylow conjugacy, if the lattices were isometric,
+there would be an isometry carrying one $D$ to the other.
+To separate them, put $E=\diag(I_4,-I_4)$ and define
+\[
+ R_j=B_j^{-1}EB_j\quad(j=1,2),\qquad
+ \rho(L,D)=\rk_{\F_3}(R_1R_2+R_2R_1).
+\]
+The $z$-coordinates represent $W/(1-T)W$, unchanged on replacing
+$T$ by $T^{-1}$. After rescaling by $1/\sqrt{3}$, each rank-16 fixed lattice
+splits uniquely into two $E_8$ components up to order, by its root system.
+In $x$-coordinates, $R_j$ multiplies the two halves of $z_j$ by $+1$ and $-1$.
+An isometry of pairs therefore preserves the two operators up to simultaneous
+conjugation, interchange and signs, all of which preserve $\rho$.
 
-\section{Verification}
+In all four cases every nonidentity element of $P$ fixes a nonzero vector.
+By Sylow conjugacy this holds for every automorphism of order 3.
+Both $P_{48p}$ and $P_{48n}$ admit fixed-point-free elements of order 3
+\cite[Prop.~4.8]{N}, as does $L_\ast$ below. For $P_{48q}$ and $P_{48m}$
+the automorphism group orders are 103776 and 1200 \cite[Table~1, Remark~3.3]{Nm},
+neither divisible by 9.
 
-For each lattice, the verifier checks the following in exact integer arithmetic:
-\begin{itemize}
-\item the Gram matrix is even, positive definite and of determinant~$1$;
-\item $s$ and $r$ are commuting isometries of order~$3$.
-\end{itemize}
-It then proves that the minimum is $6$, using the gluing description.
-A vector of norm at most~$4$ in $L$ would give an element of $W^6$ of norm at
-most~$12$ in the glue. The script enumerates all $9{,}681{,}120$
-candidate configurations and finds no such vector.
-The script uses only the Python standard library and runs in a few seconds.
+\section{Certificates}
+The analogous construction with fixed ranks $(0,16,16,16)$ and $K_2=K_0$ gives $L_\ast$.
+An integral change of basis identifies it with L01-048, which Kubischta and
+Teixeira constructed using a quantum stabilizer code modulo~2 \cite{KT}.
+The Gram matrices, isometry and Python scripts are available at
+\par\noindent\url{https://github.com/roiban1344/dim48-extremal-even-unimodular-lattices}
 
-\section{Non-isometry}
-
-The lattices are distinguished from each other and from the five previously known
-ones by invariants of their isometries of order~$3$.
-
-\begin{remark}
-The same method with fixed-lattice ranks $(0,16,16,16)$ gives exactly three lattices:
-$P_{48n}$, $P_{48p}$ and a further lattice $L_*$.
-The lattice $L_*$ is isometric to the lattice announced by Kubischta and Teixeira~\cite{KT};
-an explicit isometry is given in the repository.
-The two constructions are different and were carried out independently.
-Theirs works modulo~$2$, choosing an even unimodular lattice $L$ with $2L\subseteq M$
-from a quantum stabilizer code in $M/2M$, where $M$ is an even unimodular lattice.
-Ours glues $\sqrt3E_8^6$ over $\F_3$.
-\end{remark}
+For each lattice the verifier checks the Gram and glue data, the $D$-action and the minimum using integer and rational arithmetic. It excludes nonzero vectors of norm
+at most 4 by testing vectors of norm at most 12 in $\sqrt{3}L$.
+A diagonal entry of 6 gives equality. The classification search and normalizer
+computations are separate from these checks.
 
 \begin{thebibliography}{9}
-\bibitem{Nebe48m} G.~Nebe, A fourth extremal even unimodular lattice of dimension 48,
-\emph{Discrete Math.} (2014). arXiv:1312.3780.
-\bibitem{KT} E.~Kubischta and I.~Teixeira, Extremal lattices from quantum stabilizer codes, research announcement, 23 December 2026,
-\url{https://github.com/Eric-Kubischta/extremal-lattices}.
+\bibitem{N} G. Nebe, \href{https://arxiv.org/abs/1212.0865}{On automorphisms of extremal even unimodular lattices of dimension 48}, Int. J. Number Theory \textbf{9} (2013), 1933--1959.
+\bibitem{Nm} G. Nebe, \href{https://www.math.rwth-aachen.de/~Gabriele.Nebe/papers/aut5.pdf}{A fourth extremal even unimodular lattice of dimension 48}, Discrete Math. \textbf{331} (2014), 133--136. Author's revised manuscript.
+\bibitem{KT} E. Kubischta and I. Teixeira, \href{https://github.com/Eric-Kubischta/extremal-lattices}{Extremal lattices from quantum stabilizer codes}, research announcement, 23 December 2026.
 \end{thebibliography}
 \end{document}
