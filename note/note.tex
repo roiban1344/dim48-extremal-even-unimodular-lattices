@@ -3,6 +3,8 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Z}{\mathbb{Z}}
 
@@ -90,6 +92,17 @@ The script uses only the Python standard library and runs in a few seconds.
 
 The lattices are distinguished from each other and from the five previously known
 ones by invariants of their isometries of order~$3$.
+
+\begin{remark}
+The same method with fixed-lattice ranks $(0,16,16,16)$ gives exactly three lattices:
+$P_{48n}$, $P_{48p}$ and a further lattice $L_*$.
+The lattice $L_*$ is isometric to the lattice announced by Kubischta and Teixeira~\cite{KT};
+an explicit isometry is given in the repository.
+The two constructions are different and were carried out independently.
+Theirs works modulo~$2$, choosing an even unimodular lattice $L$ with $2L\subseteq M$
+from a quantum stabilizer code in $M/2M$, where $M$ is an even unimodular lattice.
+Ours glues $\sqrt3E_8^6$ over $\F_3$.
+\end{remark}
 
 \begin{thebibliography}{9}
 \bibitem{Nebe48m} G.~Nebe, A fourth extremal even unimodular lattice of dimension 48,

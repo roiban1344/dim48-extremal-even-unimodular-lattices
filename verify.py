@@ -107,6 +107,10 @@ def sums(lists):
         s={add(v,w) for v in s for w in t}
     return s
 
+# Exponents of T by which s and r act on the six E8 components.
+ACTIONS=[((1,1,2,2,0,0),(1,2,0,0,2,2)),  # 181-0, 212-0, 235-0, 426-2
+         ((1,1,1,1,1,1),(0,0,1,1,2,2))]  # L*
+
 def verify(path):
     obj=json.loads(Path(path).read_text())
     g,t,h,L,s,r=[obj[k] for k in ('G','T','H','Gram','s','r')]
@@ -121,8 +125,9 @@ def verify(path):
     G=block([g]*6)
     H=times(h,G)
     assert times(H,tr(h))==scale(3,L)
-    assert times(s,h)==times(h,block([t,t,times(t,t),times(t,t),eye(8),eye(8)]))
-    assert times(r,h)==times(h,block([t,times(t,t),eye(8),eye(8),times(t,t),times(t,t)]))
+    power=[eye(8),t,times(t,t)]
+    assert any(times(s,h)==times(h,block([power[i] for i in a])) and
+               times(r,h)==times(h,block([power[i] for i in b])) for a,b in ACTIONS)
     # The text file must hold the same Gram matrix.
     text=Path(path).resolve().parent.parent/'gram'/(Path(path).stem+'.txt')
     assert [list(map(int,v.split())) for v in text.read_text().splitlines()]==L
