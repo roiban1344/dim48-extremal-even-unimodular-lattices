@@ -3,8 +3,6 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Z}{\mathbb{Z}}
 
@@ -32,11 +30,12 @@ An even unimodular lattice $L$ of dimension $48$ has minimum at most~$6$, and $L
 is called extremal if equality holds. Before December~2026, four extremal lattices were known:
 $P_{48p}$ and $P_{48q}$ (Conway--Sloane), $P_{48n}$ (Nebe) and
 $P_{48m}$ (Nebe~\cite{Nebe48m}).
+A fifth was announced by Kubischta and Teixeira on 23~December~2026~\cite{KT}.
 
 \begin{theorem}\label{thm:main}
 There are four pairwise non-isometric extremal even unimodular lattices of dimension $48$,
 labelled $181\text{-}0$, $212\text{-}0$, $235\text{-}0$ and $426\text{-}2$,
-none of which is isometric to $P_{48p}$, $P_{48q}$, $P_{48n}$ or $P_{48m}$.
+none of which is isometric to $P_{48p}$, $P_{48q}$, $P_{48n}$, $P_{48m}$ or the lattice of~\cite{KT}.
 \end{theorem}
 
 Gram matrices are given in the accompanying repository.
@@ -89,15 +88,8 @@ The script uses only the Python standard library and runs in a few seconds.
 
 \section{Non-isometry}
 
-The lattices are distinguished from each other and from the four previously known
+The lattices are distinguished from each other and from the five previously known
 ones by invariants of their isometries of order~$3$.
-
-\begin{remark}
-The same method with fixed-lattice ranks $(0,16,16,16)$ gives exactly three lattices:
-$P_{48n}$, $P_{48p}$ and a further lattice $L_*$.
-The lattice $L_*$ is isometric to the lattice announced by Kubischta and Teixeira
-on 23~December~2026~\cite{KT}.
-\end{remark}
 
 \begin{thebibliography}{9}
 \bibitem{Nebe48m} G.~Nebe, A fourth extremal even unimodular lattice of dimension 48,
