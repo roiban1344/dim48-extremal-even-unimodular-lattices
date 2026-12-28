@@ -2,8 +2,6 @@
 
 **English** | [日本語](README.ja.md)
 
-*Research announcement, December 2026.*
-
 We give four even unimodular lattices of dimension 48 with minimum norm 6, i.e. extremal lattices:
 
 | label | Gram matrix | certificate |
