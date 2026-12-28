@@ -1,0 +1,109 @@
+% Japanese version of note.tex. Build with LuaLaTeX.
+\documentclass[11pt,a4paper]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命題}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\newcommand{\F}{\mathbb{F}}
+
+\title{48次元の新しい極値偶ユニモジュラー格子4類}
+\author{AUTHOR NAME}  % to be filled in by the submitter
+\date{2026年12月}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+互いに非同型な48次元の極値偶ユニモジュラー格子、すなわち最小ノルムが$6$の格子を4つ構成する。
+いずれも$P_{48p}$, $P_{48q}$, $P_{48n}$, $P_{48m}$と同型でない。
+各格子は、$C_3\times C_3$の作用に関して$\sqrt3E_8^6$を$\F_3$上で貼り合わせて得られる。
+固定格子の階数を1通り指定すると、その型の極値格子はこの4つで尽くされることを、全探索により示す。
+グラム行列と検査スクリプトは
+\url{https://github.com/roiban1344/dim48-extremal-even-unimodular-lattices}
+にある。
+\end{abstract}
+
+\section{結果}
+
+$48$次元の偶ユニモジュラー格子$L$の最小ノルムは$6$以下であり、等号が成り立つとき$L$を極値格子という。
+2026年12月より前に知られていた極値格子は、$P_{48p}$と$P_{48q}$（Conway--Sloane）、$P_{48n}$（Nebe）、
+$P_{48m}$（Nebe~\cite{Nebe48m}）の4つである。
+5つ目は、KubischtaとTeixeiraが2026年12月23日に発表した~\cite{KT}。
+
+\begin{theorem}\label{thm:main}
+互いに非同型な$48$次元の極値偶ユニモジュラー格子
+$181\text{-}0$, $212\text{-}0$, $235\text{-}0$, $426\text{-}2$が存在する。
+これらはいずれも、$P_{48p}$, $P_{48q}$, $P_{48n}$, $P_{48m}$および\cite{KT}の格子のどれとも同型でない。
+\end{theorem}
+
+グラム行列は付属のリポジトリに収めた。
+
+\section{構成}
+
+$W=E_8$とし、$T\in\operatorname{Aut}(W)$を固定点のない位数$3$の元とする。
+$D=\langle s,r\rangle\cong C_3\times C_3$が極値格子$L$に作用し、
+$D$の4つの位数$3$の部分群の固定格子の階数が$16,16,8,8$であるとする。
+このとき、$D$全体で固定される非零ベクトルはない。
+固定格子は$\sqrt3W^2,\sqrt3W^2,\sqrt3W,\sqrt3W$であり、
+$\sqrt3L$はそれらの直交和$\sqrt3W^6$を含む。
+適当な座標をとると、$s$と$r$は6つの成分に
+\[
+ s=(T,T,T^2,T^2,1,1),\qquad r=(T,T^2,1,1,T^2,T^2)
+\]
+と作用する。
+格子$\sqrt3L$は$(W/3W)^6$の$24$次元自己直交部分空間に対応し、この部分空間は$D$で保たれる。
+$W/3W$に、$T$に適合した座標$(z,d)$をとる。
+このとき貼り合わせは、3つのシンプレクティックな基底変換$B_0=I,B_1,B_2$と、
+$\F_3$上の$8\times8$交代行列$\Xi$によって
+\[
+ z_j=xB_j^{-1},\qquad \sum_{j=0}^{2}d_jB_jK_j=x\,\Xi,\qquad x\in\F_3^8
+\]
+と定まる。ここで$K_0=K_1=\operatorname{diag}(J,J)$, $K_2=\operatorname{diag}(J,-J)$である。
+
+データ$(B_1,B_2)$の$931$個の類をすべて列挙した。
+各類についてすべての$\Xi$を調べ、ノルム$2$と$4$のベクトルをもたない貼り合わせを残した。
+残る貼り合わせはちょうど$37$個であり、同型を除いて4つの格子を与える。
+
+\begin{proposition}
+$L$を$48$次元の極値偶ユニモジュラー格子とする。
+$C_3\times C_3$が$L$に等長変換として忠実に作用し、
+その位数$3$の部分群の固定格子の階数が$16,16,8,8$であるとする。
+このとき$L$は、定理~\ref{thm:main}の4つの格子のいずれかと同型である。
+\end{proposition}
+
+\section{検査}
+
+検査スクリプトは各格子について、次のことを整数の厳密計算で確かめる。
+\begin{itemize}
+\item グラム行列は偶かつ正定値で、行列式は$1$である。
+\item $s$と$r$は可換な位数$3$の等長変換である。
+\end{itemize}
+続いて、貼り合わせの記述を使って最小ノルムが$6$であることを証明する。
+$L$にノルム$4$以下の非零ベクトルがあれば、貼り合わせの中にノルム$12$以下の$W^6$の元が得られる。
+スクリプトは候補となる$9{,}681{,}120$通りの組をすべて列挙し、そのようなベクトルがないことを確かめる。
+使うのはPythonの標準ライブラリだけで、数秒で終わる。
+
+\section{非同型性}
+
+4つの格子は、位数$3$の等長変換の不変量によって、互いに、また既知の5つの格子と区別される。
+
+\begin{remark}
+同じ方法を固定格子の階数$(0,16,16,16)$に適用すると、ちょうど3つの格子
+$P_{48n}$, $P_{48p}$, $L_*$が得られる。
+$L_*$は、KubischtaとTeixeiraが発表した格子~\cite{KT}と同型であり、具体的な同型写像をリポジトリに収めた。
+2つの構成は異なり、互いに独立に行われた。
+両氏の構成は法$2$によるもので、偶ユニモジュラー格子$M$に対し、
+$M/2M$の量子スタビライザー符号から$2L\subseteq M$を満たす偶ユニモジュラー格子$L$を選ぶ。
+本稿の構成は、$\sqrt3E_8^6$を$\F_3$上で貼り合わせる。
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Nebe48m} G.~Nebe, A fourth extremal even unimodular lattice of dimension 48,
+\emph{Discrete Math.} (2014). arXiv:1312.3780.
+\bibitem{KT} E.~Kubischta and I.~Teixeira, Extremal lattices from quantum stabilizer codes, research announcement, 23 December 2026,
+\url{https://github.com/Eric-Kubischta/extremal-lattices}.
+\end{thebibliography}
+\end{document}
