@@ -1,6 +1,6 @@
 # Four new extremal even unimodular lattices in dimension 48
 
-*Research announcement, December 2026. Labels are provisional.*
+*Research announcement, December 2026.*
 
 We give four even unimodular lattices of dimension 48 with minimum norm 6, i.e. extremal lattices:
 
