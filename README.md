@@ -11,7 +11,7 @@ We give four even unimodular lattices of dimension $48$ with minimum norm $6$, i
 | 235-0 | [gram/235-0.txt](gram/235-0.txt) | [lattices/235-0.json](lattices/235-0.json) |
 | 426-2 | [gram/426-2.txt](gram/426-2.txt) | [lattices/426-2.json](lattices/426-2.json) |
 
-They are pairwise non-isometric. None of them is isometric to the previously known extremal lattices $P_{48p}$, $P_{48q}$, $P_{48n}$, $P_{48m}$, or to the lattice announced by [Kubischta and Teixeira](https://github.com/Eric-Kubischta/extremal-lattices) on 23 December 2026. We also reached the latter independently, by a different construction; see [below](#ANCHOR).
+They are pairwise non-isometric. None of them is isometric to the previously known extremal lattices $P_{48p}$, $P_{48q}$, $P_{48n}$, $P_{48m}$, or to the lattice announced by [Kubischta and Teixeira](https://github.com/Eric-Kubischta/extremal-lattices) on 23 December 2026. We also reached the latter independently, by a different construction; see [below](#the-lattice-l_ast).
 
 ## Data
 

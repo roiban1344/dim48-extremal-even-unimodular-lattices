@@ -11,7 +11,7 @@
 | 235-0 | [gram/235-0.txt](gram/235-0.txt) | [lattices/235-0.json](lattices/235-0.json) |
 | 426-2 | [gram/426-2.txt](gram/426-2.txt) | [lattices/426-2.json](lattices/426-2.json) |
 
-4つは互いに非同型です。また、既知の極値格子 $P_{48p}$, $P_{48q}$, $P_{48n}$, $P_{48m}$ とも、[Kubischta と Teixeira](https://github.com/Eric-Kubischta/extremal-lattices) が2026年12月23日に発表した格子とも同型ではありません。後者の格子には、私たちも異なる構成から独立に到達しました（[下記](#ANCHOR)参照）。
+4つは互いに非同型です。また、既知の極値格子 $P_{48p}$, $P_{48q}$, $P_{48n}$, $P_{48m}$ とも、[Kubischta と Teixeira](https://github.com/Eric-Kubischta/extremal-lattices) が2026年12月23日に発表した格子とも同型ではありません。後者の格子には、私たちも異なる構成から独立に到達しました（[下記](#格子-l_ast)参照）。
 
 ## データ
 
